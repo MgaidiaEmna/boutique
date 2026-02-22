@@ -56,6 +56,12 @@
             margin: 0.5rem 0 0 0;
         }
 
+        .nav-links {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
         .nav-link {
             display: flex;
             align-items: center;
@@ -81,8 +87,12 @@
             box-shadow: 0 4px 12px rgba(255, 107, 139, 0.3);
         }
 
-        .logout-btn {
+        .logout-section {
             margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .logout-btn {
             background: #f8f9fa;
             border: 1px solid #dee2e6;
             border-radius: var(--radius);
@@ -93,11 +103,17 @@
             align-items: center;
             gap: 1rem;
             transition: all 0.3s ease;
+            width: 100%;
+            cursor: pointer;
         }
 
         .logout-btn:hover {
             background: #dc3545;
             color: white;
+        }
+
+        .logout-form {
+            width: 100%;
         }
 
         .main-content {
@@ -263,32 +279,33 @@
                 <p>Tableau de bord</p>
             </div>
 
-            <a href="/dashboard" class="nav-link active">
-                <i class="fas fa-home"></i>
-                Dashboard
-            </a>
-
-            
-
-            <a href="#" class="nav-link">
-                <i class="fas fa-shopping-cart"></i>
-                Commandes
-            </a>
-
-            <a href="#" class="nav-link">
-                <i class="fas fa-users"></i>
-                Clients
-            </a>
-
-            <form method="POST" action="{{ route('logout') }}" class="logout-form">
-                @csrf
-                <a href="{{ route('logout') }}" 
-                   onclick="event.preventDefault(); this.closest('form').submit();" 
-                   class="logout-btn">
-                    <i class="fas fa-sign-out-alt"></i>
-                    Déconnexion
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    Dashboard
                 </a>
-            </form>
+
+                <a href="/admin/commandes" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    Commandes
+                </a>
+
+                <a href="/admin/clients" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    Clients
+                </a>
+            </div>
+
+            <!-- Bouton de déconnexion en bas -->
+            <div class="logout-section">
+                <form method="POST" action="{{ route('logout') }}" class="logout-form">
+                    @csrf
+                    <button type="submit" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Déconnexion
+                    </button>
+                </form>
+            </div>
         </aside>
 
         <!-- Main Content -->
@@ -297,7 +314,6 @@
             <header class="header">
                 <h1>Tableau de bord</h1>
                 <div class="user-info">
-                    
                    
                 </div>
             </header>
@@ -329,10 +345,6 @@
                                 Ajouter, modifier ou supprimer des produits
                             </div>
                         </a>
-                    </div>
-
-                    <div class="welcome-message">
-                        <p>Bienvenue sur votre tableau de bord. Sélectionnez une action ci-dessus pour gérer votre boutique.</p>
                     </div>
 
                     

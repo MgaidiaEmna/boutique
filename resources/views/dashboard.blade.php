@@ -11,38 +11,20 @@
 
     <style>
         :root {
-            --primary: #FF6B8B;        /* Rose vif */
-            --primary-light: #FFE4E9;
-            --secondary: #6D5D6B;      /* Mauve moderne */
-            --accent: #4ECDC4;         /* Turquoise */
-            --gold: #FFD166;           /* Jaune doux */
-            --dark: #2A2A2A;
-            --light: #FFFFFF;
-            --gray-200: #F0F0F0;
-            --gray-600: #666666;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --primary: #FF8FA3;        /* Rose vif (mode sombre) */
+            --primary-light: #33262A;
+            --secondary: #B8A9B9;      /* Mauve moderne */
+            --accent: #6FE0D9;         /* Turquoise */
+            --gold: #FFDF80;           /* Jaune doux */
+            --dark: #F5F5F7;
+            --light: #121212;
+            --gray-200: #2D2D2D;
+            --gray-600: #A0A0A0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
             --radius: 12px;
             --radius-lg: 20px;
-        }
-
-        /* Dark mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8FA3;
-                --primary-light: #33262A;
-                --secondary: #B8A9B9;
-                --accent: #6FE0D9;
-                --gold: #FFDF80;
-                --dark: #F5F5F7;
-                --light: #121212;
-                --gray-200: #2D2D2D;
-                --gray-600: #A0A0A0;
-                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-                --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-            }
         }
 
         * {
@@ -53,17 +35,10 @@
         }
 
         body {
-            background: linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%);
+            background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
-            transition: background 0.5s ease, color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
-            }
         }
 
         /* Abstract background shapes */
@@ -78,8 +53,8 @@
         .shape {
             position: absolute;
             border-radius: 50%;
-            opacity: 0.15;
-            filter: blur(40px);
+            opacity: 0.2;
+            filter: blur(50px);
         }
 
         .shape-1 {
@@ -111,7 +86,7 @@
 
         /* NAVBAR ÉLÉGANTE */
         header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(18, 18, 18, 0.95);
             backdrop-filter: blur(10px);
             padding: 20px 80px;
             display: flex;
@@ -120,15 +95,8 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid var(--primary-light);
+            border-bottom: 2px solid var(--secondary);
             transition: all 0.3s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            header {
-                background: rgba(18, 18, 18, 0.95);
-                border-bottom: 2px solid var(--secondary);
-            }
         }
 
         header .logo {
@@ -204,13 +172,6 @@
             background: var(--primary);
             color: white;
             transform: translateY(-3px);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .header-icons i {
-                background: var(--gray-200);
-                color: var(--dark);
-            }
         }
 
         /* Bouton de déconnexion élégant */
@@ -301,6 +262,11 @@
             box-shadow: var(--shadow-md);
         }
 
+        .hero-text button a {
+            color: white;
+            text-decoration: none;
+        }
+
         .hero-text button:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
@@ -312,14 +278,8 @@
             justify-content: center;
             gap: 60px;
             padding: 70px 0;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(30, 30, 30, 0.5);
             backdrop-filter: blur(10px);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .categories {
-                background: rgba(30, 30, 30, 0.5);
-            }
         }
 
         .category {
@@ -452,22 +412,34 @@
             font-weight: 600;
         }
 
-        /* FOOTER ÉLÉGANT */
+        /* FOOTER ÉLÉGANT - CORRIGÉ */
         footer {
             background: linear-gradient(135deg, var(--secondary), #5D536B);
             color: white;
-            padding: 60px 80px;
+            padding: 60px 80px 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold));
+        }
+
+        .footer-content {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 40px;
-            margin-top: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        footer > div {
-            padding: 20px;
-        }
-
-        footer h4 {
+        .footer-section h4 {
             font-family: 'Playfair Display', serif;
             font-size: 22px;
             font-weight: 600;
@@ -477,7 +449,7 @@
             display: inline-block;
         }
 
-        footer h4::after {
+        .footer-section h4::after {
             content: '';
             position: absolute;
             bottom: -8px;
@@ -487,34 +459,62 @@
             background: var(--primary);
         }
 
-        footer p {
+        .footer-section p {
             color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             line-height: 1.6;
         }
 
-        .social-icons {
-            display: flex;
-            gap: 20px;
-            margin-top: 20px;
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
         }
 
-        .social-icons i {
-            width: 45px;
-            height: 45px;
-            background: rgba(255, 255, 255, 0.1);
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-section i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cart badge */
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
             border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 18px;
-        }
-
-        .social-icons i:hover {
-            background: var(--primary);
-            transform: translateY(-5px);
         }
 
         /* Animations */
@@ -531,6 +531,10 @@
             .product-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
+            
+            .footer-content {
+                gap: 30px;
+            }
         }
 
         @media (max-width: 992px) {
@@ -542,8 +546,7 @@
                 padding: 60px 40px;
             }
             
-            footer {
-                padding: 50px 40px;
+            .footer-content {
                 grid-template-columns: repeat(2, 1fr);
             }
             
@@ -588,17 +591,20 @@
                 padding: 50px 20px;
                 flex-wrap: wrap;
             }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            footer {
+                padding: 50px 30px 20px;
+            }
         }
 
         @media (max-width: 480px) {
             .product-grid {
                 grid-template-columns: 1fr;
-            }
-            
-            footer {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 40px 20px;
             }
             
             .hero-text h1 {
@@ -608,63 +614,14 @@
             .products h2 {
                 font-size: 32px;
             }
-        }
-
-        /* Cart badge */
-        .cart-icon {
-            position: relative;
-        }
-
-        .cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Theme toggle */
-        .theme-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
-
-        .theme-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 107, 139, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--dark);
-            font-size: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.1) rotate(180deg);
-            background: var(--primary);
-            color: white;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .theme-btn {
-                background: rgba(30, 30, 30, 0.9);
-                color: var(--dark);
+            
+            .footer-section {
+                text-align: center;
+            }
+            
+            .footer-section h4::after {
+                left: 50%;
+                transform: translateX(-50%);
             }
         }
     </style>
@@ -678,13 +635,6 @@
         <div class="shape shape-3"></div>
     </div>
 
-    <!-- Theme toggle -->
-    <div class="theme-toggle">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
     <header>
         <div class="logo">NovaWear</div>
         <nav>
@@ -693,14 +643,8 @@
             <a href="/about">À propos</a>
             <a href="/contact">Contact</a>
         </nav>
-        <div class="header-right">
-            <div class="header-icons">
-                <i class="fa fa-search"></i>
-                <div class="cart-icon">
-                    <i class="fa fa-shopping-cart"></i>
-                    <span class="cart-badge">0</span>
-                </div>
-            </div>
+        
+        
             
             {{-- Bouton de déconnexion --}}
             @auth
@@ -719,13 +663,14 @@
     </header>
 
     <section class="hero">
-       
         <div class="hero-text">
-            <h1>L’Élégance au Quotidien</h1>
+            <h1>L'Élégance au Quotidien</h1>
             <p>Découvrez la mode élégante et moderne pour chaque occasion.</p>
-            <button >
+            <button>
                 <a href="{{ route('shop') }}">
-                <i class="fas fa-store" ></i> Découvrir la Collection</a> </button>
+                    <i class="fas fa-store"></i> Découvrir la Collection
+                </a>
+            </button>
         </div>
     </section>
 
@@ -741,55 +686,55 @@
 
         <div class="product-grid">
             <div class="product">
-                <img src="{{ asset('assets/images/aviator.jpg') }}" alt="Robe Florale">
+                <img src="{{ asset('assets/images/aviator.jpg') }}" alt="Veste Cuir">
                 <h4>Veste Cuir</h4>
                 <span>150dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/nike.jpg') }}" alt="Robe Élégante">
+                <img src="{{ asset('assets/images/nike.jpg') }}" alt="Nike Jordan">
                 <h4>Nike Jordan</h4>
                 <span>170dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/set.jpg') }}" alt="Robe Classique">
+                <img src="{{ asset('assets/images/set.jpg') }}" alt="Set Marron">
                 <h4>Set Marron</h4>
                 <span>120dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/manteau.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/manteau.jpg') }}" alt="Manteau Beige">
                 <h4>Manteau Beige</h4>
                 <span>90dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/r1.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/r1.jpg') }}" alt="Capuche rouge">
                 <h4>Capuche rouge</h4>
                 <span>35dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/r2.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/r2.jpg') }}" alt="Robe djean">
                 <h4>Robe djean</h4>
                 <span>70dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/r3.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/r3.jpg') }}" alt="pull rayé noir">
                 <h4>pull rayé noir</h4>
                 <span>25dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/r.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/r.jpg') }}" alt="Robe noir fleurie">
                 <h4>Robe noir fleurie</h4>
                 <span>70dt</span>
             </div>
 
             <div class="product">
-                <img src="{{ asset('assets/images/r5.jpg') }}" alt="Robe de Soirée">
+                <img src="{{ asset('assets/images/r5.jpg') }}" alt="Chemise marron Modern">
                 <h4>Chemise marron Modern</h4>
                 <span>30dt</span>
             </div>
@@ -797,90 +742,33 @@
     </section>
 
     <footer>
-        <div>
-            <h4>À propos</h4>
-            <p>NovaWear propose des collections modernes inspirées par les tendances actuelles et pensées pour les femmes confiantes.
-Des pièces élégantes, faciles à porter, conçues pour sublimer votre style au quotidien..</p>
-        </div>
-
-        <div>
-            <h4>Aide</h4>
-            <p>Contact</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>NovaWear</h4>
+                <p>Mode élégante et moderne pour la femme contemporaine. Des collections uniques pour chaque occasion.</p>
+            </div>
             
+            <div class="footer-section">
+                <h4>Liens rapides</h4>
+                <a href="{{ route('login') }}"><i class="fas fa-home"></i> Accueil</a>
+                <a href="{{ route('about') }}"><i class="fas fa-info-circle"></i> À propos</a>
+                <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Centre ville, Tunis</p>
+                <p><i class="fas fa-phone"></i> +216 50313282</p>
+                <p><i class="fas fa-envelope"></i> novawear@gmail.com</p>
+            </div>
         </div>
-
         
+        <div class="footer-bottom">
+            <p>&copy; NovaWear. Tous droits réservés. | Conçu avec <i class="fas fa-heart" style="color: var(--primary);"></i> pour l'élégance moderne</p>
+        </div>
     </footer>
 
     <script>
-        // Dark mode functionality
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('i');
-        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        updateThemeIcon();
-
-        themeToggle.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            updateThemeIcon();
-            applyTheme();
-            saveThemePreference();
-        });
-
-        function updateThemeIcon() {
-            themeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
-            themeToggle.setAttribute('aria-label', isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
-        }
-
-        function applyTheme() {
-            if (isDarkMode) {
-                document.documentElement.style.setProperty('--primary', '#FF8FA3');
-                document.documentElement.style.setProperty('--primary-light', '#33262A');
-                document.documentElement.style.setProperty('--secondary', '#B8A9B9');
-                document.documentElement.style.setProperty('--accent', '#6FE0D9');
-                document.documentElement.style.setProperty('--gold', '#FFDF80');
-                document.documentElement.style.setProperty('--dark', '#F5F5F7');
-                document.documentElement.style.setProperty('--light', '#121212');
-                document.documentElement.style.setProperty('--gray-200', '#2D2D2D');
-                document.documentElement.style.setProperty('--gray-600', '#A0A0A0');
-                
-                document.body.style.background = 'linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%)';
-            } else {
-                document.documentElement.style.setProperty('--primary', '#FF6B8B');
-                document.documentElement.style.setProperty('--primary-light', '#FFE4E9');
-                document.documentElement.style.setProperty('--secondary', '#6D5D6B');
-                document.documentElement.style.setProperty('--accent', '#4ECDC4');
-                document.documentElement.style.setProperty('--gold', '#FFD166');
-                document.documentElement.style.setProperty('--dark', '#2A2A2A');
-                document.documentElement.style.setProperty('--light', '#FFFFFF');
-                document.documentElement.style.setProperty('--gray-200', '#F0F0F0');
-                document.documentElement.style.setProperty('--gray-600', '#666666');
-                
-                document.body.style.background = 'linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%)';
-            }
-        }
-
-        function saveThemePreference() {
-            localStorage.setItem('novaWearDarkMode', isDarkMode);
-        }
-
-        function loadThemePreference() {
-            const savedTheme = localStorage.getItem('novaWearDarkMode');
-            if (savedTheme !== null) {
-                isDarkMode = savedTheme === 'true';
-                applyTheme();
-                updateThemeIcon();
-            }
-        }
-
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem('novaWearDarkMode')) {
-                isDarkMode = e.matches;
-                applyTheme();
-                updateThemeIcon();
-            }
-        });
-
         // Confirmation avant déconnexion
         document.querySelector('.logout-form')?.addEventListener('submit', function(e) {
             if (!confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
@@ -914,24 +802,22 @@ Des pièces élégantes, faciles à porter, conçues pour sublimer votre style a
 
         // Initialize everything when page loads
         document.addEventListener('DOMContentLoaded', function() {
-            loadThemePreference();
-            
             // Interactive shapes
             document.querySelectorAll('.shape').forEach(shape => {
                 shape.addEventListener('mouseenter', () => {
-                    shape.style.opacity = '0.25';
-                    shape.style.filter = 'blur(30px)';
+                    shape.style.opacity = '0.3';
+                    shape.style.filter = 'blur(40px)';
                 });
                 
                 shape.addEventListener('mouseleave', () => {
-                    shape.style.opacity = '0.15';
-                    shape.style.filter = 'blur(40px)';
+                    shape.style.opacity = '0.2';
+                    shape.style.filter = 'blur(50px)';
                 });
             });
         });
 
         // Search functionality
-        document.querySelector('.fa-search').addEventListener('click', () => {
+        document.querySelector('.fa-search')?.addEventListener('click', () => {
             const searchInput = prompt('Que cherchez-vous?');
             if (searchInput) {
                 alert(`Recherche pour: ${searchInput}\n\n(Cette fonctionnalité serait implémentée dans une application complète)`);
@@ -939,7 +825,7 @@ Des pièces élégantes, faciles à porter, conçues pour sublimer votre style a
         });
 
         // Cart functionality
-        document.querySelector('.fa-shopping-cart').addEventListener('click', () => {
+        document.querySelector('.fa-shopping-cart')?.addEventListener('click', () => {
             alert('Votre panier contient 3 articles.\n\n(Cette fonctionnalité serait implémentée dans une application complète)');
         });
     </script>

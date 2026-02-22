@@ -11,38 +11,20 @@
 
     <style>
         :root {
-            --primary: #FF6B8B;        /* Rose vif */
-            --primary-light: #FFE4E9;
-            --secondary: #6D5D6B;      /* Mauve moderne */
-            --accent: #4ECDC4;         /* Turquoise */
-            --gold: #FFD166;           /* Jaune doux */
-            --dark: #2A2A2A;
-            --light: #FFFFFF;
-            --gray-200: #F0F0F0;
-            --gray-600: #666666;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --primary: #FF8FA3;        /* Rose vif (mode sombre) */
+            --primary-light: #33262A;
+            --secondary: #B8A9B9;      /* Mauve moderne */
+            --accent: #6FE0D9;         /* Turquoise */
+            --gold: #FFDF80;           /* Jaune doux */
+            --dark: #F5F5F7;
+            --light: #121212;
+            --gray-200: #2D2D2D;
+            --gray-600: #A0A0A0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
             --radius: 12px;
             --radius-lg: 20px;
-        }
-
-        /* Dark mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8FA3;
-                --primary-light: #33262A;
-                --secondary: #B8A9B9;
-                --accent: #6FE0D9;
-                --gold: #FFDF80;
-                --dark: #F5F5F7;
-                --light: #121212;
-                --gray-200: #2D2D2D;
-                --gray-600: #A0A0A0;
-                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-                --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-            }
         }
 
         * {
@@ -53,17 +35,10 @@
         }
 
         body {
-            background: linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%);
+            background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
-            transition: background 0.5s ease, color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
-            }
         }
 
         /* Abstract background shapes */
@@ -78,8 +53,8 @@
         .shape {
             position: absolute;
             border-radius: 50%;
-            opacity: 0.15;
-            filter: blur(40px);
+            opacity: 0.2;
+            filter: blur(50px);
         }
 
         .shape-1 {
@@ -111,7 +86,7 @@
 
         /* NAVBAR ÉLÉGANTE */
         header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(18, 18, 18, 0.95);
             backdrop-filter: blur(10px);
             padding: 20px 80px;
             display: flex;
@@ -120,15 +95,8 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid var(--primary-light);
+            border-bottom: 2px solid var(--secondary);
             transition: all 0.3s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            header {
-                background: rgba(18, 18, 18, 0.95);
-                border-bottom: 2px solid var(--secondary);
-            }
         }
 
         header .logo {
@@ -206,13 +174,6 @@
             transform: translateY(-3px);
         }
 
-        @media (prefers-color-scheme: dark) {
-            .header-icons i {
-                background: var(--gray-200);
-                color: var(--dark);
-            }
-        }
-
         /* Bouton de déconnexion élégant */
         .logout-btn {
             background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -260,66 +221,16 @@
             font-weight: 600;
         }
 
-        /* HERO SECTION NOVAWEAR */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                        linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            color: white;
-            text-align: center;
-            padding: 4rem 2rem;
-            margin-bottom: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(255, 107, 139, 0.2), rgba(78, 205, 196, 0.1));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
         /* CATEGORIES FILTER */
         .categories-filter-section {
             padding: 2rem 0;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(30, 30, 30, 0.7);
             backdrop-filter: blur(10px);
             border-radius: var(--radius);
             margin: 2rem auto;
             max-width: 1200px;
             width: 95%;
             box-shadow: var(--shadow-sm);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .categories-filter-section {
-                background: rgba(30, 30, 30, 0.7);
-            }
         }
 
         .categories-filter-section h2 {
@@ -349,14 +260,6 @@
             transition: all 0.3s ease;
             font-family: 'Montserrat', sans-serif;
             box-shadow: var(--shadow-sm);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .category-btn {
-                background: var(--light);
-                border: 2px solid var(--gray-200);
-                color: var(--dark);
-            }
         }
 
         .category-btn:hover {
@@ -623,44 +526,6 @@
             padding: 2rem 2rem 0;
         }
 
-        /* Theme toggle */
-        .theme-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
-
-        .theme-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 107, 139, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--dark);
-            font-size: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.1) rotate(180deg);
-            background: var(--primary);
-            color: white;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .theme-btn {
-                background: rgba(30, 30, 30, 0.9);
-                color: var(--dark);
-            }
-        }
-
         /* Animations */
         @keyframes float {
             0% { transform: translate(0, 0) rotate(0deg); }
@@ -668,6 +533,34 @@
             50% { transform: translate(0, 60px) rotate(180deg); }
             75% { transform: translate(-30px, 30px) rotate(270deg); }
             100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes highlight {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 139, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
         }
 
         /* Responsive */
@@ -681,14 +574,6 @@
         @media (max-width: 992px) {
             header {
                 padding: 20px 40px;
-            }
-            
-            .hero {
-                padding: 3rem 1rem;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
             }
         }
 
@@ -709,14 +594,6 @@
                 gap: 15px;
             }
             
-            .hero {
-                padding: 2rem 1rem;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
             .categories-filter {
                 gap: 0.5rem;
             }
@@ -733,14 +610,6 @@
                 gap: 1rem;
             }
             
-            .hero h1 {
-                font-size: 1.75rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
             .categories-filter-section h2 {
                 font-size: 1.5rem;
             }
@@ -755,13 +624,6 @@
         <div class="shape shape-3"></div>
     </div>
 
-    <!-- Theme Toggle -->
-    <div class="theme-toggle">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
     <!-- NAVBAR NOVAWEAR -->
     <header>
         <div class="logo">NovaWear</div>
@@ -771,10 +633,15 @@
             <a href="{{ route('about') }}">À propos</a>
             <a href="{{ url('/contact') }}">Contact</a>
         </nav>
-        <a href="{{ route('user.panier') }}" class="cart-icon" style="text-decoration: none; color: inherit;">
-    <i class="fas fa-shopping-cart"></i>
-    <span class="cart-badge" id="cartCount">0</span>
-</a>
+        
+        <div class="header-right">
+            <div class="header-icons">
+                <i class="fas fa-search" onclick="openSearch()"></i>
+                <a href="{{ route('user.panier') }}" class="cart-icon" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
             
             <!-- Bouton de déconnexion -->
             @auth
@@ -791,14 +658,6 @@
             @endauth
         </div>
     </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Notre Collection Exclusive</h1>
-            <p>Découvrez des pièces uniques qui célèbrent l'élégance féminine. Chaque création est pensée pour sublimer votre style au quotidien.</p>
-        </div>
-    </section>
 
     <!-- Categories Filter -->
     <section class="categories-filter-section">
@@ -852,7 +711,7 @@
                             <span class="stock-badge out-stock">Épuisé</span>
                             @endif
                         </div>
-                        <button class="btn-add-to-cart" onclick="addToCart('{{ $product->id }}', '{{ addslashes($product->name) }}', {{ $product->price }})" 
+                        <button class="btn-add-to-cart" onclick="addToCart('{{ $product->id }}', '{{ addslashes($product->name) }}', {{ $product->price }}, this)" 
                                 {{ $product->quantity == 0 ? 'disabled' : '' }}>
                             <i class="fas fa-shopping-cart"></i>
                             {{ $product->quantity > 0 ? 'Ajouter au panier' : 'Rupture de stock' }}
@@ -877,84 +736,23 @@
                 <h3>Liens rapides</h3>
                 <a href="{{ url('/dashboard') }}"><i class="fas fa-home"></i> Accueil</a>
                 <a href="{{ route('shop') }}"><i class="fas fa-store"></i> Boutique</a>
-                <a href="#"><i class="fas fa-star"></i> Collections</a>
                 <a href="{{ url('/contact') }}"><i class="fas fa-envelope"></i> Contact</a>
             </div>
             
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
-                <p><i class="fas fa-envelope"></i> contact@novawear.com</p>
-                <p><i class="fas fa-map-marker-alt"></i> 123 Avenue de la Mode, Paris</p>
+                <p><i class="fas fa-phone"></i> +216 50313282</p>
+                <p><i class="fas fa-envelope"></i> novawear@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Centre Ville, Tunis</p>
             </div>
         </div>
         
         <div class="copyright">
-            <p>&copy; 2024 NovaWear. Tous droits réservés.</p>
+            <p>&copy; 2026 NovaWear. Tous droits réservés.</p>
         </div>
     </footer>
 
     <script>
-        // Dark mode functionality
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('i');
-        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        updateThemeIcon();
-
-        themeToggle.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            updateThemeIcon();
-            applyTheme();
-            saveThemePreference();
-        });
-
-        function updateThemeIcon() {
-            themeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
-            themeToggle.setAttribute('aria-label', isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
-        }
-
-        function applyTheme() {
-            if (isDarkMode) {
-                document.documentElement.style.setProperty('--primary', '#FF8FA3');
-                document.documentElement.style.setProperty('--primary-light', '#33262A');
-                document.documentElement.style.setProperty('--secondary', '#B8A9B9');
-                document.documentElement.style.setProperty('--accent', '#6FE0D9');
-                document.documentElement.style.setProperty('--gold', '#FFDF80');
-                document.documentElement.style.setProperty('--dark', '#F5F5F7');
-                document.documentElement.style.setProperty('--light', '#121212');
-                document.documentElement.style.setProperty('--gray-200', '#2D2D2D');
-                document.documentElement.style.setProperty('--gray-600', '#A0A0A0');
-                
-                document.body.style.background = 'linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%)';
-            } else {
-                document.documentElement.style.setProperty('--primary', '#FF6B8B');
-                document.documentElement.style.setProperty('--primary-light', '#FFE4E9');
-                document.documentElement.style.setProperty('--secondary', '#6D5D6B');
-                document.documentElement.style.setProperty('--accent', '#4ECDC4');
-                document.documentElement.style.setProperty('--gold', '#FFD166');
-                document.documentElement.style.setProperty('--dark', '#2A2A2A');
-                document.documentElement.style.setProperty('--light', '#FFFFFF');
-                document.documentElement.style.setProperty('--gray-200', '#F0F0F0');
-                document.documentElement.style.setProperty('--gray-600', '#666666');
-                
-                document.body.style.background = 'linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%)';
-            }
-        }
-
-        function saveThemePreference() {
-            localStorage.setItem('novaWearDarkMode', isDarkMode);
-        }
-
-        function loadThemePreference() {
-            const savedTheme = localStorage.getItem('novaWearDarkMode');
-            if (savedTheme !== null) {
-                isDarkMode = savedTheme === 'true';
-                applyTheme();
-                updateThemeIcon();
-            }
-        }
-
         // Filtrer les produits par catégorie
         function filterProducts(categoryId) {
             // Mettre à jour les boutons actifs
@@ -994,57 +792,44 @@
             document.getElementById('cartCount').textContent = totalItems;
         }
         
-       function addToCart(productId, productName, price) {
-    // Récupérer l'image du produit
-    const productCard = event.target.closest('.product-card');
-    const productImage = productCard.querySelector('.product-image img');
-    let imageUrl = '';
-    
-    if (productImage && productImage.src) {
-        imageUrl = productImage.src;
-    }
-    
-    const existingItem = cart.find(item => item.id === productId);
-    
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({
-            id: productId,
-            name: productName,
-            price: price,
-            quantity: 1,
-            image: imageUrl // Stocker l'URL de l'image
-        });
-    }
-    
-    localStorage.setItem('novaWearCart', JSON.stringify(cart));
-    updateCartCount();
-    
-    // Animation d'ajout
-    event.target.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
-    event.target.style.background = 'linear-gradient(135deg, var(--accent), var(--primary))';
-    setTimeout(() => {
-        event.target.innerHTML = '<i class="fas fa-shopping-cart"></i> Ajouter au panier';
-        event.target.style.background = 'linear-gradient(135deg, var(--primary), var(--accent))';
-    }, 1500);
-    
-    // Notification
-    showNotification(`${productName} a été ajouté au panier !`);
-}
-        
-        function viewCart() {
-            if (cart.length === 0) {
-                alert('Votre panier est vide. Ajoutez des produits pour commencer vos achats !');
-            } else {
-                // Ici, vous pouvez rediriger vers la page panier
-                 window.location.href = '/panier';
-                alert(`Vous avez ${cart.length} article(s) dans votre panier.\nTotal: ${calculateCartTotal().toFixed(2)} €`);
+        function addToCart(productId, productName, price, buttonElement) {
+            // Récupérer l'image du produit
+            const productCard = buttonElement.closest('.product-card');
+            const productImage = productCard.querySelector('.product-image img');
+            let imageUrl = '';
+            
+            if (productImage && productImage.src) {
+                imageUrl = productImage.src;
             }
-        }
-        
-        function calculateCartTotal() {
-            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: price,
+                    quantity: 1,
+                    image: imageUrl
+                });
+            }
+            
+            localStorage.setItem('novaWearCart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Animation d'ajout
+            const originalHTML = buttonElement.innerHTML;
+            buttonElement.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
+            buttonElement.style.background = 'linear-gradient(135deg, var(--accent), var(--primary))';
+            setTimeout(() => {
+                buttonElement.innerHTML = originalHTML;
+                buttonElement.style.background = 'linear-gradient(135deg, var(--primary), var(--accent))';
+            }, 1500);
+            
+            // Notification
+            showNotification(`${productName} a été ajouté au panier !`);
         }
         
         function showNotification(message) {
@@ -1081,6 +866,8 @@
             const searchTerm = prompt('Que cherchez-vous ?');
             if (searchTerm) {
                 const products = document.querySelectorAll('.product-card');
+                let found = false;
+                
                 products.forEach(product => {
                     const title = product.querySelector('.product-title').textContent.toLowerCase();
                     const description = product.querySelector('.product-description').textContent.toLowerCase();
@@ -1092,10 +879,15 @@
                         setTimeout(() => {
                             product.style.animation = '';
                         }, 2000);
+                        found = true;
                     } else {
                         product.style.display = 'none';
                     }
                 });
+                
+                if (!found) {
+                    alert('Aucun produit trouvé pour votre recherche.');
+                }
             }
         }
         
@@ -1108,19 +900,18 @@
         
         // Initialize everything
         document.addEventListener('DOMContentLoaded', function() {
-            loadThemePreference();
             updateCartCount();
             
             // Interactive shapes
             document.querySelectorAll('.shape').forEach(shape => {
                 shape.addEventListener('mouseenter', () => {
-                    shape.style.opacity = '0.25';
-                    shape.style.filter = 'blur(30px)';
+                    shape.style.opacity = '0.3';
+                    shape.style.filter = 'blur(40px)';
                 });
                 
                 shape.addEventListener('mouseleave', () => {
-                    shape.style.opacity = '0.15';
-                    shape.style.filter = 'blur(40px)';
+                    shape.style.opacity = '0.2';
+                    shape.style.filter = 'blur(50px)';
                 });
             });
             
@@ -1138,35 +929,5 @@
             }
         });
     </script>
-    
-    <style>
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-        
-        @keyframes highlight {
-            0% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 107, 139, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
-        }
-    </style>
 </body>
-</html>
+</html> 

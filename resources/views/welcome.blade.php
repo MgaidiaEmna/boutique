@@ -11,40 +11,21 @@
 
     <style>
         :root {
-            --primary: #FF6B8B;        /* Rose vif */
-            --primary-light: #FFE4E9;
-            --secondary: #6D5D6B;      /* Mauve moderne */
-            --accent: #4ECDC4;         /* Turquoise */
-            --gold: #FFD166;           /* Jaune doux */
-            --dark: #2A2A2A;
-            --light: #FFFFFF;
-            --gray-100: #F8F9FA;
-            --gray-200: #F0F0F0;
-            --gray-600: #666666;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --primary: #FF8FA3;        /* Rose vif (mode sombre) */
+            --primary-light: #33262A;
+            --secondary: #B8A9B9;      /* Mauve moderne */
+            --accent: #6FE0D9;         /* Turquoise */
+            --gold: #FFDF80;           /* Jaune doux */
+            --dark: #F5F5F7;
+            --light: #121212;
+            --gray-100: #1A1A1A;
+            --gray-200: #2D2D2D;
+            --gray-600: #A0A0A0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
             --radius: 12px;
             --radius-lg: 20px;
-        }
-
-        /* Dark mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8FA3;
-                --primary-light: #33262A;
-                --secondary: #B8A9B9;
-                --accent: #6FE0D9;
-                --gold: #FFDF80;
-                --dark: #F5F5F7;
-                --light: #121212;
-                --gray-100: #1A1A1A;
-                --gray-200: #2D2D2D;
-                --gray-600: #A0A0A0;
-                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-                --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-            }
         }
 
         * {
@@ -59,7 +40,6 @@
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
-            transition: background 0.5s ease, color 0.5s ease;
             overflow-x: hidden;
         }
 
@@ -121,7 +101,7 @@
 
         /* NAVBAR MODERNE */
         header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(18, 18, 18, 0.95);
             backdrop-filter: blur(10px);
             padding: 25px 80px;
             display: flex;
@@ -130,27 +110,14 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 107, 139, 0.1);
+            border-bottom: 1px solid rgba(255, 143, 163, 0.1);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            header {
-                background: rgba(18, 18, 18, 0.95);
-                border-bottom: 1px solid rgba(255, 143, 163, 0.1);
-            }
         }
 
         header.scrolled {
             padding: 15px 80px;
             box-shadow: var(--shadow-md);
-            background: rgba(255, 255, 255, 0.98);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            header.scrolled {
-                background: rgba(18, 18, 18, 0.98);
-            }
+            background: rgba(18, 18, 18, 0.98);
         }
 
         header .logo {
@@ -258,12 +225,6 @@
             transition: all 0.3s ease;
         }
 
-        @media (prefers-color-scheme: dark) {
-            .icon-wrapper::after {
-                background: var(--gray-200);
-            }
-        }
-
         .icon-wrapper:hover::after {
             background: linear-gradient(135deg, var(--primary-light), var(--gray-200));
             transform: scale(1.1);
@@ -331,12 +292,6 @@
             border: 2px solid var(--light);
         }
 
-        @media (prefers-color-scheme: dark) {
-            .cart-badge {
-                border: 2px solid var(--light);
-            }
-        }
-
         /* HERO MODERNE */
         .hero {
             min-height: 90vh;
@@ -353,14 +308,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, var(--primary-light) 0%, rgba(255, 255, 255, 0) 50%);
+            background: linear-gradient(135deg, var(--primary-light) 0%, rgba(18, 18, 18, 0) 50%);
             z-index: -1;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .hero-background {
-                background: linear-gradient(135deg, var(--primary-light) 0%, rgba(18, 18, 18, 0) 50%);
-            }
         }
 
         .hero-content {
@@ -1013,45 +962,6 @@
             margin: 60px auto 0;
         }
 
-        /* Theme toggle */
-        .theme-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
-
-        .theme-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 107, 139, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            color: var(--dark);
-            font-size: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.1) rotate(180deg);
-            background: var(--primary);
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .theme-btn {
-                background: rgba(30, 30, 30, 0.9);
-                color: var(--dark);
-            }
-        }
-
         /* Animations */
         @keyframes float {
             0% { transform: translate(0, 0) rotate(0deg); }
@@ -1223,33 +1133,23 @@
     <!-- Geometric pattern overlay -->
     <div class="geometric-pattern"></div>
 
-    <!-- Theme Toggle -->
-    <div class="theme-toggle">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
     <!-- NAVBAR MODERNE -->
     <header>
         <div class="logo">NovaWear</div>
         
-        
-            
-            <!-- Bouton de déconnexion -->
-            @auth
-                <form method="POST" action="{{ route('logout') }}" class="logout-form">
-                    @csrf
-                    <button type="submit" class="logout-btn">
-                        <i class="fas fa-sign-out-alt"></i> Déconnexion
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="logout-btn">
-                    <i class="fas fa-sign-in-alt"></i> Connexion
-                </a>
-            @endauth
-        </div>
+        <!-- Bouton de déconnexion -->
+        @auth
+            <form method="POST" action="{{ route('logout') }}" class="logout-form">
+                @csrf
+                <button type="submit" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </form>
+        @else
+            <a href="{{ route('login') }}" class="logout-btn">
+                <i class="fas fa-sign-in-alt"></i> Connexion
+            </a>
+        @endauth
     </header>
 
     <!-- HERO MODERNE -->
@@ -1263,7 +1163,6 @@
                     <a href="{{ route('login') }}" class="hero-btn hero-btn-primary">
                         <i class="fas fa-store"></i> Explorer la Collection
                     </a>
-                    
                 </div>
             </div>
             <div class="hero-image-container">
@@ -1273,8 +1172,6 @@
             </div>
         </div>
     </section>
-
-   
 
     <!-- CATEGORIES MODERNES -->
     <section class="categories-section">
@@ -1323,8 +1220,6 @@
                 </div>
             </div>
 
-            
-            
             <div class="category-card" onclick="window.location.href='{{ route('login') }}?category=accessoires'">
                 <div class="category-image">
                     <img src="assets/images/asse.jpg" alt="Accessoires">
@@ -1365,7 +1260,6 @@
                         150dt
                         <span class="old-price">180dt</span>
                     </div>
-                    
                 </div>
             </div>
             
@@ -1380,8 +1274,6 @@
                     <div class="product-price">
                         170dt
                     </div>
-                  
-                    
                 </div>
             </div>
             
@@ -1397,29 +1289,27 @@
                         120dt
                         <span class="old-price">150dt</span>
                     </div>
-                    
                 </div>
             </div>
 
-             <div class="product-card">
+            <div class="product-card">
                 <div class="product-image">
-                    <img src="{{ asset('assets/images/blue.jpg') }}" alt="Set Marron">
+                    <img src="{{ asset('assets/images/blue.jpg') }}" alt="Pull Bleu">
                     <span class="product-badge">Promotion</span>
                 </div>
                 <div class="product-content">
-                    <span class="product-category">pull</span>
-                    <h3 class="product-title">pull bleu</h3>
+                    <span class="product-category">Pull</span>
+                    <h3 class="product-title">Pull Bleu</h3>
                     <div class="product-price">
                        50dt
                         <span class="old-price">100dt</span>
                     </div>
-                    
                 </div>
             </div>
 
-             <div class="product-card">
+            <div class="product-card">
                 <div class="product-image">
-                    <img src="{{ asset('assets/images/robe.jpg') }}" alt="Set Marron">
+                    <img src="{{ asset('assets/images/robe.jpg') }}" alt="Robe Rouge">
                     <span class="product-badge">Promotion</span>
                 </div>
                 <div class="product-content">
@@ -1429,7 +1319,6 @@
                         120dt
                         <span class="old-price">150dt</span>
                     </div>
-                    
                 </div>
             </div>
             
@@ -1443,11 +1332,8 @@
                     <div class="product-price">
                         90dt
                     </div>
-                    <div class="product-actions">
-                        
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -1457,25 +1343,20 @@
             <div class="footer-section">
                 <h4>NovaWear</h4>
                 <p>Mode élégante et moderne pour la femme contemporaine. Des collections uniques pour chaque occasion.</p>
-               
             </div>
             
             <div class="footer-section">
                 <h4>Liens rapides</h4>
-                <a href="{{ route('login') }}><i class="fas fa-home"></i> Accueil</a>
-                <a href="{{ route('login') }}"><i class="fas fa-store"></i> Boutique</a>
+                <a href="{{ route('login') }}"><i class="fas fa-home"></i> Accueil</a>
                 <a href="{{ route('about') }}"><i class="fas fa-info-circle"></i> À propos</a>
                 <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
             </div>
             
-            
-            
             <div class="footer-section">
                 <h4>Contact</h4>
-                <p><i class="fas fa-map-marker-alt"></i> 123 Avenue de la Mode, 75001 Paris</p>
-                <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                <p><i class="fas fa-map-marker-alt"></i> Centre ville ,Tunis</p>
+                <p><i class="fas fa-phone"></i> +216 50313282</p>
                 <p><i class="fas fa-envelope"></i> novawear@gmail.com</p>
-                
             </div>
         </div>
         
@@ -1485,185 +1366,9 @@
     </footer>
 
     <script>
-        // Dark mode functionality
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('i');
-        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        updateThemeIcon();
-
-        themeToggle.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            updateThemeIcon();
-            applyTheme();
-            saveThemePreference();
-        });
-
-        function updateThemeIcon() {
-            themeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
-            themeToggle.setAttribute('aria-label', isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
-        }
-
-        function applyTheme() {
-            if (isDarkMode) {
-                document.documentElement.style.setProperty('--primary', '#FF8FA3');
-                document.documentElement.style.setProperty('--primary-light', '#33262A');
-                document.documentElement.style.setProperty('--secondary', '#B8A9B9');
-                document.documentElement.style.setProperty('--accent', '#6FE0D9');
-                document.documentElement.style.setProperty('--gold', '#FFDF80');
-                document.documentElement.style.setProperty('--dark', '#F5F5F7');
-                document.documentElement.style.setProperty('--light', '#121212');
-                document.documentElement.style.setProperty('--gray-100', '#1A1A1A');
-                document.documentElement.style.setProperty('--gray-200', '#2D2D2D');
-                document.documentElement.style.setProperty('--gray-600', '#A0A0A0');
-                
-                document.body.style.background = 'var(--gray-100)';
-            } else {
-                document.documentElement.style.setProperty('--primary', '#FF6B8B');
-                document.documentElement.style.setProperty('--primary-light', '#FFE4E9');
-                document.documentElement.style.setProperty('--secondary', '#6D5D6B');
-                document.documentElement.style.setProperty('--accent', '#4ECDC4');
-                document.documentElement.style.setProperty('--gold', '#FFD166');
-                document.documentElement.style.setProperty('--dark', '#2A2A2A');
-                document.documentElement.style.setProperty('--light', '#FFFFFF');
-                document.documentElement.style.setProperty('--gray-100', '#F8F9FA');
-                document.documentElement.style.setProperty('--gray-200', '#F0F0F0');
-                document.documentElement.style.setProperty('--gray-600', '#666666');
-                
-                document.body.style.background = 'var(--gray-100)';
-            }
-        }
-
-        function saveThemePreference() {
-            localStorage.setItem('novaWearDarkMode', isDarkMode);
-        }
-
-        function loadThemePreference() {
-            const savedTheme = localStorage.getItem('novaWearDarkMode');
-            if (savedTheme !== null) {
-                isDarkMode = savedTheme === 'true';
-                applyTheme();
-                updateThemeIcon();
-            }
-        }
-
-        // Gestion du panier
-        let cart = JSON.parse(localStorage.getItem('novaWearCart')) || [];
-        
-        function updateCartCount() {
-            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
-            document.getElementById('cartCount').textContent = totalItems;
-        }
-        
-        function addToCart(productId) {
-            const productName = getProductName(productId);
-            const productPrice = getProductPrice(productId);
-            
-            const existingItem = cart.find(item => item.id === productId);
-            
-            if (existingItem) {
-                existingItem.quantity = (existingItem.quantity || 1) + 1;
-            } else {
-                cart.push({
-                    id: productId,
-                    name: productName,
-                    price: productPrice,
-                    quantity: 1
-                });
-            }
-            
-            localStorage.setItem('novaWearCart', JSON.stringify(cart));
-            updateCartCount();
-            
-            // Animation d'ajout
-            const btn = event.target.closest('.add-to-cart');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
-            btn.style.background = 'linear-gradient(135deg, var(--accent), var(--primary))';
-            
-            setTimeout(() => {
-                btn.innerHTML = originalHTML;
-                btn.style.background = 'linear-gradient(135deg, var(--primary), var(--accent))';
-            }, 1500);
-            
-            // Notification
-            showNotification(`${productName} a été ajouté au panier !`);
-        }
-        
-        function getProductName(productId) {
-            const names = {
-                'aviator': 'Veste Cuir Aviator',
-                'nike': 'Nike Jordan Edition Limitée',
-                'set': 'Set Marron Élégant',
-                'manteau': 'Manteau Beige d\'Hiver'
-            };
-            return names[productId] || 'Produit';
-        }
-        
-        function getProductPrice(productId) {
-            const prices = {
-                'aviator': 150,
-                'nike': 170,
-                'set': 120,
-                'manteau': 90
-            };
-            return prices[productId] || 0;
-        }
-        
-        function viewCart() {
-            if (cart.length === 0) {
-                alert('Votre panier est vide. Ajoutez des produits pour commencer vos achats !');
-            } else {
-                const total = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
-                const itemsCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
-                alert(`Vous avez ${itemsCount} article(s) dans votre panier.\nTotal: ${total.toFixed(2)} €`);
-            }
-        }
-        
-        function viewProduct(productId) {
-            window.location.href = `{{ route('shop') }}#product-${productId}`;
-        }
-        
-        function openSearch() {
-            const searchTerm = prompt('Que cherchez-vous ?');
-            if (searchTerm) {
-                window.location.href = `{{ route('shop') }}?search=${encodeURIComponent(searchTerm)}`;
-            }
-        }
-        
-        function showNotification(message) {
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: linear-gradient(135deg, var(--primary), var(--accent));
-                color: white;
-                padding: 1rem 1.5rem;
-                border-radius: var(--radius);
-                box-shadow: var(--shadow-lg);
-                z-index: 10000;
-                animation: slideIn 0.3s ease;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                max-width: 350px;
-            `;
-            notification.innerHTML = `
-                <i class="fas fa-check-circle"></i>
-                <span>${message}</span>
-            `;
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                notification.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => notification.remove(), 300);
-            }, 3000);
-        }
-        
         // Confirmation avant déconnexion
         document.querySelector('.logout-form')?.addEventListener('submit', function(e) {
-            if (!confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+            if (!confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
                 e.preventDefault();
             }
         });
@@ -1678,12 +1383,8 @@
             }
         });
         
-        // Initialize everything
+        // Initialize animations on scroll
         document.addEventListener('DOMContentLoaded', function() {
-            loadThemePreference();
-            updateCartCount();
-            
-            // Animate elements on scroll
             const observerOptions = {
                 threshold: 0.1,
                 rootMargin: '0px 0px -50px 0px'
@@ -1698,49 +1399,14 @@
                 });
             }, observerOptions);
             
-            // Observe elements
+            // Observe elements for animation
             document.querySelectorAll('.feature-card, .category-card, .product-card').forEach(el => {
                 el.style.opacity = '0';
                 el.style.transform = 'translateY(20px)';
                 el.style.transition = 'all 0.6s ease-out';
                 observer.observe(el);
             });
-            
-            // Newsletter form
-            document.querySelector('.newsletter-btn').addEventListener('click', function() {
-                const email = document.querySelector('.newsletter-input').value;
-                if (email && email.includes('@')) {
-                    alert('Merci de vous être abonné à notre newsletter !');
-                    document.querySelector('.newsletter-input').value = '';
-                } else {
-                    alert('Veuillez entrer une adresse email valide.');
-                }
-            });
         });
     </script>
-    
-    <style>
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-    </style>
 </body>
 </html>

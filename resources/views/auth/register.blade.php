@@ -14,42 +14,23 @@
     <!-- Styles -->
     <style>
         :root {
-            --primary: #FF6B8B;        /* Rose vif */
-            --primary-light: #FFE4E9;
-            --secondary: #6D5D6B;      /* Mauve moderne */
-            --accent: #4ECDC4;         /* Turquoise */
-            --gold: #FFD166;           /* Jaune doux */
-            --dark: #2A2A2A;
-            --light: #FFFFFF;
-            --beige: #FFF8F0;
-            --gray-200: #F0F0F0;
-            --gray-600: #666666;
+            --primary: #FF8FA3;        /* Rose vif (mode sombre) */
+            --primary-light: #33262A;
+            --secondary: #B8A9B9;      /* Mauve moderne */
+            --accent: #6FE0D9;         /* Turquoise */
+            --gold: #FFDF80;           /* Jaune doux */
+            --dark: #F5F5F7;
+            --light: #121212;
+            --beige: #1A1A1A;
+            --gray-200: #2D2D2D;
+            --gray-600: #A0A0A0;
             --danger: #FF4757;
             --success: #4ECDC4;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
             --radius: 12px;
             --radius-lg: 20px;
-        }
-
-        /* Dark mode variables */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8FA3;
-                --primary-light: #33262A;
-                --secondary: #B8A9B9;
-                --accent: #6FE0D9;
-                --gold: #FFDF80;
-                --dark: #F5F5F7;
-                --light: #121212;
-                --beige: #1A1A1A;
-                --gray-200: #2D2D2D;
-                --gray-600: #A0A0A0;
-                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-                --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-            }
         }
 
         * {
@@ -60,7 +41,7 @@
 
         body {
             font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%);
+            background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
@@ -70,14 +51,6 @@
             padding: 20px;
             position: relative;
             overflow-x: hidden;
-            transition: background 0.5s ease, color 0.5s ease;
-        }
-
-        /* Dark mode body background */
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
-            }
         }
 
         /* Abstract colorful shapes */
@@ -92,8 +65,8 @@
         .shape {
             position: absolute;
             border-radius: 50%;
-            opacity: 0.15;
-            filter: blur(40px);
+            opacity: 0.2;
+            filter: blur(50px);
             transition: all 0.5s ease;
         }
 
@@ -124,14 +97,6 @@
             animation: float 20s infinite linear;
         }
 
-        /* Dark mode shapes */
-        @media (prefers-color-scheme: dark) {
-            .shape {
-                opacity: 0.2;
-                filter: blur(50px);
-            }
-        }
-
         /* Geometric pattern overlay */
         .geometric-pattern {
             position: fixed;
@@ -153,7 +118,7 @@
             max-width: 1100px;
             width: 100%;
             min-height: 700px;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(18, 18, 18, 0.92);
             backdrop-filter: blur(10px);
             border-radius: var(--radius-lg);
             overflow: hidden;
@@ -163,7 +128,6 @@
             display: flex;
             position: relative;
             z-index: 10;
-            transition: background 0.5s ease, box-shadow 0.5s ease;
         }
 
         .container::before {
@@ -175,14 +139,6 @@
             z-index: -1;
             opacity: 0.2;
             animation: borderGlow 8s infinite linear;
-        }
-
-        /* Dark mode container */
-        @media (prefers-color-scheme: dark) {
-            .container {
-                background: rgba(18, 18, 18, 0.92);
-                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-            }
         }
 
         /* Left Panel - Registration Form */
@@ -294,29 +250,16 @@
             border-radius: var(--radius);
             font-size: 16px;
             transition: all 0.3s ease;
-            background: var(--light);
+            background: #2D2D2D;
             color: var(--dark);
             font-family: 'Montserrat', sans-serif;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .form-input {
-                background: #2D2D2D;
-                border-color: #3A3A3A;
-            }
         }
 
         .form-input:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.1);
-            background: white;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .form-input:focus {
-                background: #3A3A3A;
-            }
+            background: #3A3A3A;
         }
 
         .password-wrapper {
@@ -488,72 +431,6 @@
             text-decoration: underline;
         }
 
-        /* Social Login */
-        .social-divider {
-            display: flex;
-            align-items: center;
-            margin: 35px 0;
-            color: var(--gray-600);
-            font-size: 14px;
-        }
-
-        .social-divider::before,
-        .social-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background-color: var(--gray-200);
-        }
-
-        .social-divider span {
-            padding: 0 15px;
-        }
-
-        .social-buttons {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-
-        .social-btn {
-            flex: 1;
-            padding: 16px;
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius);
-            background: var(--light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-weight: 500;
-            color: var(--dark);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 14px;
-        }
-
-        .social-btn:hover {
-            border-color: var(--primary);
-            background: white;
-            transform: translateY(-3px);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .social-btn {
-                background: #2D2D2D;
-                color: #E2E8F0;
-            }
-            
-            .social-btn:hover {
-                background: #3A3A3A;
-            }
-        }
-
-        .social-icon {
-            width: 18px;
-            height: 18px;
-        }
-
         /* Right Panel - Fashion Hero */
         .fashion-panel {
             flex: 1;
@@ -723,43 +600,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Theme toggle */
-        .theme-toggle {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 20;
-        }
-
-        .theme-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 107, 139, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--dark);
-            font-size: 18px;
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.1) rotate(180deg);
-            background: var(--primary);
-            color: white;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .theme-btn {
-                background: rgba(30, 30, 30, 0.9);
-                color: var(--dark);
-            }
-        }
-
         /* Responsive Design */
         @media (max-width: 992px) {
             .container {
@@ -794,10 +634,6 @@
             
             .container {
                 max-width: 100%;
-            }
-            
-            .social-buttons {
-                flex-direction: column;
             }
             
             .form-header h1 {
@@ -839,21 +675,11 @@
     <!-- Geometric pattern -->
     <div class="geometric-pattern"></div>
 
-    <!-- Theme toggle -->
-    <div class="theme-toggle">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
     <!-- Main container -->
     <div class="container">
         <!-- Left Panel - Registration Form -->
         <div class="form-panel">
-            <div class="logo">
-                <div class="logo-icon">NW</div>
-                <div class="logo-text">NovaWear</div>
-            </div>
+            
 
             <div class="form-container">
                 <div class="form-header">
@@ -946,16 +772,8 @@
                         @endif
                     </div>
 
-                    <!-- Terms and Conditions -->
-                    <div class="terms-container">
-                        <label class="checkbox">
-                            <input type="checkbox" name="terms" required>
-                            <span class="checkbox-checkmark">✓</span>
-                        </label>
-                        <div class="terms-text">
-                            J'accepte les <a href="#">Conditions d'utilisation</a> et la <a href="#">Politique de confidentialité</a>
-                        </div>
-                    </div>
+                    
+                   
 
                     <!-- Submit Button -->
                     <button type="submit" class="submit-btn" id="submitBtn">
@@ -968,11 +786,6 @@
                         Vous avez déjà un compte ?
                         <a href="{{ route('login') }}">Se connecter</a>
                     </div>
-
-                   
-
-                    <!-- Social Login Buttons -->
-                    
                 </form>
             </div>
         </div>
@@ -985,115 +798,8 @@
                 <h2>Rejoignez NovaWear</h2>
                 <p>Créez votre compte et découvrez un univers d'élégance moderne et de style personnalisé.</p>
                 
-                <div class="benefits">
-                    <div class="benefit-item">
-                        <div class="benefit-icon">👗</div>
-                        <div class="benefit-text">Collections exclusives pour membres</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon">✨</div>
-                        <div class="benefit-text">Livraison express gratuite dès 100€</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon">💎</div>
-                        <div class="benefit-text">Recommandations personnalisées</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon">⭐</div>
-                        <div class="benefit-text">Accès aux ventes privées</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+                
     <script>
-        // Dark mode functionality
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('i');
-        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        // Update icon based on initial mode
-        updateThemeIcon();
-
-        // Toggle theme on button click
-        themeToggle.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            updateThemeIcon();
-            applyTheme();
-            saveThemePreference();
-        });
-
-        function updateThemeIcon() {
-            themeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
-            themeToggle.setAttribute('aria-label', isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
-        }
-
-        function applyTheme() {
-            if (isDarkMode) {
-                document.documentElement.style.setProperty('--primary', '#FF8FA3');
-                document.documentElement.style.setProperty('--primary-light', '#33262A');
-                document.documentElement.style.setProperty('--secondary', '#B8A9B9');
-                document.documentElement.style.setProperty('--accent', '#6FE0D9');
-                document.documentElement.style.setProperty('--gold', '#FFDF80');
-                document.documentElement.style.setProperty('--dark', '#F5F5F7');
-                document.documentElement.style.setProperty('--light', '#121212');
-                document.documentElement.style.setProperty('--beige', '#1A1A1A');
-                document.documentElement.style.setProperty('--gray-200', '#2D2D2D');
-                document.documentElement.style.setProperty('--gray-600', '#A0A0A0');
-                
-                // Update body background
-                document.body.style.background = 'linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%)';
-                
-                // Update container
-                const container = document.querySelector('.container');
-                container.style.background = 'rgba(18, 18, 18, 0.92)';
-                container.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.4)';
-            } else {
-                // Reset to light mode
-                document.documentElement.style.setProperty('--primary', '#FF6B8B');
-                document.documentElement.style.setProperty('--primary-light', '#FFE4E9');
-                document.documentElement.style.setProperty('--secondary', '#6D5D6B');
-                document.documentElement.style.setProperty('--accent', '#4ECDC4');
-                document.documentElement.style.setProperty('--gold', '#FFD166');
-                document.documentElement.style.setProperty('--dark', '#2A2A2A');
-                document.documentElement.style.setProperty('--light', '#FFFFFF');
-                document.documentElement.style.setProperty('--beige', '#FFF8F0');
-                document.documentElement.style.setProperty('--gray-200', '#F0F0F0');
-                document.documentElement.style.setProperty('--gray-600', '#666666');
-                
-                // Update body background
-                document.body.style.background = 'linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%)';
-                
-                // Update container
-                const container = document.querySelector('.container');
-                container.style.background = 'rgba(255, 255, 255, 0.92)';
-                container.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.16)';
-            }
-        }
-
-        function saveThemePreference() {
-            localStorage.setItem('novaWearDarkMode', isDarkMode);
-        }
-
-        function loadThemePreference() {
-            const savedTheme = localStorage.getItem('novaWearDarkMode');
-            if (savedTheme !== null) {
-                isDarkMode = savedTheme === 'true';
-                applyTheme();
-                updateThemeIcon();
-            }
-        }
-
-        // Listen for system theme changes
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem('novaWearDarkMode')) {
-                isDarkMode = e.matches;
-                applyTheme();
-                updateThemeIcon();
-            }
-        });
-
         // Toggle password visibility
         function togglePassword(fieldId) {
             const field = document.getElementById(fieldId);
@@ -1164,21 +870,6 @@
             }
         }
 
-        // Social login simulation
-        function socialLogin(provider) {
-            const btn = event.target.closest('.social-btn');
-            const originalText = btn.innerHTML;
-            
-            btn.innerHTML = `<span class="spinner"></span> Connexion à ${provider}...`;
-            btn.disabled = true;
-            
-            setTimeout(() => {
-                alert(`Ceci est une démonstration. Dans une application réelle, cela se connecterait à ${provider}.`);
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }, 1500);
-        }
-
         // Form submission handling
         document.getElementById('registerForm').addEventListener('submit', function(e) {
             const submitBtn = document.getElementById('submitBtn');
@@ -1206,13 +897,6 @@
             submitBtn.innerHTML = '<span class="spinner"></span> Création du compte...';
             submitBtn.classList.add('loading');
             submitBtn.disabled = true;
-            
-            // In a real app, this would be handled by Laravel
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.classList.remove('loading');
-                submitBtn.disabled = false;
-            }, 3000);
         });
 
         // Add input validation styling
@@ -1246,8 +930,8 @@
             });
             
             shape.addEventListener('mouseleave', () => {
-                shape.style.opacity = '0.15';
-                shape.style.filter = 'blur(40px)';
+                shape.style.opacity = '0.2';
+                shape.style.filter = 'blur(50px)';
             });
         });
 
@@ -1265,63 +949,20 @@
             });
         });
 
-        // Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            loadThemePreference();
+        // Mouse move effect for shapes
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
             
-            // Mouse move effect for shapes
-            document.addEventListener('mousemove', (e) => {
-                const shapes = document.querySelectorAll('.shape');
-                const mouseX = e.clientX / window.innerWidth;
-                const mouseY = e.clientY / window.innerHeight;
+            shapes.forEach((shape, index) => {
+                const speed = index * 0.5 + 1;
+                const x = (mouseX - 0.5) * 20 * speed;
+                const y = (mouseY - 0.5) * 20 * speed;
                 
-                shapes.forEach((shape, index) => {
-                    const speed = index * 0.5 + 1;
-                    const x = (mouseX - 0.5) * 20 * speed;
-                    const y = (mouseY - 0.5) * 20 * speed;
-                    
-                    shape.style.transform = `translate(${x}px, ${y}px) rotate(${mouseX * 360}deg)`;
-                });
+                shape.style.transform = `translate(${x}px, ${y}px) rotate(${mouseX * 360}deg)`;
             });
         });
-
-        // Create floating particles on submit
-        document.getElementById('submitBtn').addEventListener('click', (e) => {
-            for (let i = 0; i < 5; i++) {
-                const particle = document.createElement('div');
-                particle.style.cssText = `
-                    position: fixed;
-                    width: 8px;
-                    height: 8px;
-                    background: linear-gradient(45deg, var(--primary), var(--accent));
-                    border-radius: 50%;
-                    pointer-events: none;
-                    z-index: 100;
-                    top: ${e.clientY}px;
-                    left: ${e.clientX}px;
-                    animation: particleFloat 1s ease-out forwards;
-                `;
-                
-                document.body.appendChild(particle);
-                setTimeout(() => particle.remove(), 1000);
-            }
-        });
-
-        // Add particle animation
-        const particleStyle = document.createElement('style');
-        particleStyle.textContent = `
-            @keyframes particleFloat {
-                0% {
-                    transform: translate(0, 0) scale(1);
-                    opacity: 1;
-                }
-                100% {
-                    transform: translate(${Math.random() * 100 - 50}px, -80px) scale(0);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(particleStyle);
     </script>
 </body>
 </html>

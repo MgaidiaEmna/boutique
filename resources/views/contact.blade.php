@@ -8,37 +8,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #FF6B8B;        /* Rose vif */
-            --primary-light: #FFE4E9;
-            --secondary: #6D5D6B;      /* Mauve moderne */
-            --accent: #4ECDC4;         /* Turquoise */
-            --gold: #FFD166;           /* Jaune doux */
-            --dark: #2A2A2A;
-            --light: #FFFFFF;
-            --gray-200: #F0F0F0;
-            --gray-600: #666666;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --primary: #FF8FA3;        /* Rose vif (mode sombre) */
+            --primary-light: #33262A;
+            --secondary: #B8A9B9;      /* Mauve moderne */
+            --accent: #6FE0D9;         /* Turquoise */
+            --gold: #FFDF80;           /* Jaune doux */
+            --dark: #F5F5F7;
+            --light: #121212;
+            --gray-200: #2D2D2D;
+            --gray-600: #A0A0A0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
             --radius: 12px;
-        }
-
-        /* Dark mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8FA3;
-                --primary-light: #33262A;
-                --secondary: #B8A9B9;
-                --accent: #6FE0D9;
-                --gold: #FFDF80;
-                --dark: #F5F5F7;
-                --light: #121212;
-                --gray-200: #2D2D2D;
-                --gray-600: #A0A0A0;
-                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-                --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-            }
         }
 
         * {
@@ -49,17 +31,10 @@
         }
 
         body {
-            background: linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%);
+            background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
-            transition: background 0.5s ease, color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%);
-            }
         }
 
         /* Abstract background shapes */
@@ -74,8 +49,8 @@
         .shape {
             position: absolute;
             border-radius: 50%;
-            opacity: 0.15;
-            filter: blur(40px);
+            opacity: 0.2;
+            filter: blur(50px);
         }
 
         .shape-1 {
@@ -107,7 +82,7 @@
 
         /* NAVBAR NOVAWEAR */
         header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(18, 18, 18, 0.95);
             backdrop-filter: blur(10px);
             padding: 20px 80px;
             display: flex;
@@ -116,15 +91,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid var(--primary-light);
-            transition: all 0.3s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            header {
-                background: rgba(18, 18, 18, 0.95);
-                border-bottom: 2px solid var(--secondary);
-            }
+            border-bottom: 2px solid var(--secondary);
         }
 
         header .logo {
@@ -178,37 +145,6 @@
             gap: 25px;
         }
 
-        .header-icons {
-            display: flex;
-            gap: 20px;
-        }
-
-        .header-icons i {
-            width: 40px;
-            height: 40px;
-            background: var(--gray-200);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--dark);
-        }
-
-        .header-icons i:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .header-icons i {
-                background: var(--gray-200);
-                color: var(--dark);
-            }
-        }
-
         /* Bouton de déconnexion élégant */
         .logout-btn {
             background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -236,155 +172,92 @@
             display: inline;
         }
 
-        .cart-icon {
-            position: relative;
-        }
-
-        .cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-        }
-
-        /* HERO SECTION NOVAWEAR */
+        /* HERO SECTION */
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                        linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
             color: white;
             text-align: center;
-            padding: 6rem 2rem;
-            margin-bottom: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(255, 107, 139, 0.2), rgba(78, 205, 196, 0.1));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
+            padding: 5rem 2rem;
         }
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 3rem;
+            margin-bottom: 1rem;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            opacity: 0.9;
+            font-size: 1.1rem;
             max-width: 600px;
             margin: 0 auto;
+            opacity: 0.9;
         }
 
         /* Contact Section */
         .contact-section {
-            padding: 4rem 0;
+            padding: 4rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
         }
 
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-            padding: 0 2rem;
-        }
-
-        @media (min-width: 1024px) {
-            .contact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
         }
 
         /* Contact Form */
         .contact-form {
             background: var(--light);
             border-radius: var(--radius);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-lg);
+            padding: 2rem;
             border: 1px solid var(--gray-200);
-            transition: all 0.4s ease;
-        }
-
-        .contact-form:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
         }
 
         .contact-form h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--dark);
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         .form-group label {
             display: block;
             font-weight: 500;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
             color: var(--gray-600);
+            font-size: 0.9rem;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 1rem;
-            border: 2px solid var(--gray-200);
-            border-radius: 0.75rem;
-            font-size: 1rem;
+            padding: 0.8rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
             background: var(--light);
             color: var(--dark);
-            transition: all 0.3s ease;
+            font-size: 1rem;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.1);
         }
 
         .btn-submit {
             background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
             border: none;
-            padding: 1rem 2rem;
+            padding: 1rem;
             font-size: 1rem;
             font-weight: 600;
-            border-radius: 0.75rem;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
             transition: all 0.3s ease;
@@ -392,232 +265,99 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-top: 1rem;
         }
 
         .btn-submit:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: var(--shadow-md);
-            background: linear-gradient(135deg, var(--accent), var(--primary));
         }
 
         /* Contact Info */
         .contact-info {
             background: var(--light);
             border-radius: var(--radius);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-lg);
+            padding: 2rem;
             border: 1px solid var(--gray-200);
         }
 
         .contact-info h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--dark);
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
         }
 
         .info-item {
             display: flex;
             align-items: center;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            transition: all 0.3s ease;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
             background: var(--gray-200);
-        }
-
-        .info-item:hover {
-            transform: translateX(10px);
-            background: linear-gradient(135deg, var(--primary-light), var(--gray-200));
+            border-radius: 8px;
         }
 
         .info-icon {
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, var(--primary), var(--accent));
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 1.5rem;
-            flex-shrink: 0;
             color: white;
-            font-size: 1.25rem;
         }
 
         .info-content h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1rem;
             color: var(--dark);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.2rem;
         }
 
         .info-content p {
             color: var(--gray-600);
-            line-height: 1.5;
-        }
-
-        /* FAQ Section */
-        .faq-section {
-            background: var(--light);
-            border-radius: var(--radius);
-            padding: 2.5rem;
-            margin-top: 2rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--gray-200);
-        }
-
-        .faq-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.75rem;
-            color: var(--dark);
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .faq-item {
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--gray-200);
-            padding-bottom: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            border-color: var(--primary);
-        }
-
-        .faq-question {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            padding: 1rem 0;
-        }
-
-        .faq-question h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--dark);
-            transition: color 0.3s ease;
-        }
-
-        .faq-question:hover h3 {
-            color: var(--primary);
-        }
-
-        .faq-answer {
-            padding: 1rem 0;
-            color: var(--gray-600);
-            display: none;
-            animation: slideDown 0.3s ease;
-        }
-
-        .faq-answer.active {
-            display: block;
-        }
-
-        /* Map Section */
-        .map-section {
-            background: var(--light);
-            border-radius: var(--radius);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-lg);
-            margin-top: 3rem;
-            border: 1px solid var(--gray-200);
-        }
-
-        .map-section h2 {
-            text-align: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--dark);
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .map-placeholder {
-            height: 400px;
-            background: linear-gradient(135deg, var(--primary-light), var(--gray-200));
-            border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .map-placeholder::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
-            animation: shimmer 2s infinite;
-        }
-
-        .map-placeholder i {
-            font-size: 4rem;
-            color: var(--primary);
-            z-index: 1;
+            font-size: 0.9rem;
         }
 
         /* Footer */
         .footer {
             background: linear-gradient(135deg, var(--secondary), #5D536B);
             color: white;
-            padding: 4rem 0 2rem;
-            margin-top: 4rem;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 3rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .footer-content {
-                grid-template-columns: repeat(3, 1fr);
-            }
         }
 
         .footer-section h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
             color: var(--gold);
         }
 
         .footer-section p, .footer-section a {
             color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             display: block;
             text-decoration: none;
-            transition: all 0.3s ease;
+            font-size: 0.9rem;
         }
 
         .footer-section a:hover {
             color: white;
-            transform: translateX(5px);
         }
 
         .footer-section i {
-            margin-right: 10px;
+            margin-right: 8px;
             color: var(--gold);
+            width: 20px;
         }
 
         .copyright {
@@ -626,47 +366,9 @@
             margin-top: 2rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
             max-width: 1200px;
             margin: 2rem auto 0;
-            padding: 2rem 2rem 0;
-        }
-
-        /* Theme toggle */
-        .theme-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
-
-        .theme-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 107, 139, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--dark);
-            font-size: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.1) rotate(180deg);
-            background: var(--primary);
-            color: white;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .theme-btn {
-                background: rgba(30, 30, 30, 0.9);
-                color: var(--dark);
-            }
         }
 
         /* Animations */
@@ -678,34 +380,10 @@
             100% { transform: translate(0, 0) rotate(360deg); }
         }
 
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* Responsive */
         @media (max-width: 992px) {
             header {
                 padding: 20px 40px;
-            }
-            
-            .contact-section {
-                padding: 3rem 0;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
             }
         }
 
@@ -726,43 +404,33 @@
                 gap: 15px;
             }
             
-            .hero {
-                padding: 4rem 1rem;
+            .contact-grid {
+                grid-template-columns: 1fr;
             }
             
             .hero h1 {
                 font-size: 2rem;
             }
             
-            .contact-form,
-            .contact-info,
-            .faq-section {
-                padding: 1.5rem;
-            }
-            
-            .contact-grid {
-                padding: 0 1rem;
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
         }
 
         @media (max-width: 480px) {
             .hero h1 {
-                font-size: 1.75rem;
+                font-size: 1.8rem;
             }
             
-            .contact-form h2,
-            .contact-info h2 {
-                font-size: 1.75rem;
+            .contact-form,
+            .contact-info {
+                padding: 1.5rem;
             }
             
             .info-item {
                 flex-direction: column;
                 text-align: center;
-            }
-            
-            .info-icon {
-                margin-right: 0;
-                margin-bottom: 1rem;
             }
         }
     </style>
@@ -775,13 +443,6 @@
         <div class="shape shape-3"></div>
     </div>
 
-    <!-- Theme Toggle -->
-    <div class="theme-toggle">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
     <!-- NAVBAR NOVAWEAR -->
     <header>
         <div class="logo">NovaWear</div>
@@ -792,14 +453,6 @@
             <a href="{{ url('/contact') }}" style="color: var(--primary);">Contact</a>
         </nav>
         <div class="header-right">
-            <div class="header-icons">
-                <i class="fas fa-search"></i>
-                <div class="cart-icon">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-badge">3</span>
-                </div>
-            </div>
-            
             <!-- Bouton de déconnexion -->
             @auth
                 <form method="POST" action="{{ route('logout') }}" class="logout-form">
@@ -820,7 +473,7 @@
     <section class="hero">
         <div class="hero-content">
             <h1>Contactez-nous</h1>
-            <p>Nous sommes là pour vous aider. N'hésitez pas à nous contacter pour toute question, suggestion ou préoccupation concernant NovaWear.</p>
+            <p>Nous sommes là pour vous aider. N'hésitez pas à nous contacter pour toute question.</p>
         </div>
     </section>
 
@@ -848,105 +501,58 @@
                     
                     <div class="form-group">
                         <label for="message">Message *</label>
-                        <textarea id="message" name="message" rows="6" required placeholder="Votre message..."></textarea>
+                        <textarea id="message" name="message" rows="5" required placeholder="Votre message..."></textarea>
                     </div>
                     
                     <button type="submit" class="btn-submit">
-                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                        <i class="fas fa-paper-plane"></i> Envoyer
                     </button>
                 </form>
             </div>
 
             <!-- Informations de contact -->
-            <div>
-                <div class="contact-info">
-                    <h2>Nos coordonnées</h2>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3>Adresse</h3>
-                            <p>123 Avenue de la Mode<br>75001 Paris, France</p>
-                        </div>
+            <div class="contact-info">
+                <h2>Nos coordonnées</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
                     </div>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3>Téléphone</h3>
-                            <p>+33 1 23 45 67 89</p>
-                            <small>Lun-Ven: 9h-18h</small>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3>Email</h3>
-                            <p>contact@novawear.com</p>
-                            <small>Réponse sous 24h</small>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3>Horaires d'ouverture</h3>
-                            <p>Lundi - Vendredi: 9h-18h<br>Samedi: 10h-16h</p>
-                        </div>
+                    <div class="info-content">
+                        <h3>Adresse</h3>
+                        <p>Centre Ville, Tunis</p>
                     </div>
                 </div>
-
-                <!-- FAQ -->
-                <div class="faq-section">
-                    <h2>Questions fréquentes</h2>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(1)">
-                            <h3>Quels sont les délais de livraison ?</h3>
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="faq-answer" id="faq1">
-                            <p>Les livraisons sont effectuées sous 2-3 jours ouvrés en France métropolitaine. Pour les DOM-TOM, comptez 5-7 jours ouvrés.</p>
-                        </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
                     </div>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(2)">
-                            <h3>Puis-je retourner un article ?</h3>
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="faq-answer" id="faq2">
-                            <p>Oui, vous avez 30 jours pour retourner un article non utilisé dans son emballage d'origine. Les retours sont gratuits.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(3)">
-                            <h3>Quels modes de paiement acceptez-vous ?</h3>
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="faq-answer" id="faq3">
-                            <p>Nous acceptons les cartes bancaires (Visa, Mastercard), PayPal, Apple Pay et Google Pay.</p>
-                        </div>
+                    <div class="info-content">
+                        <h3>Téléphone</h3>
+                        <p>+216 50 313 282</p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Carte -->
-        <div class="map-section">
-            <h2>Nous trouver</h2>
-            <div class="map-placeholder">
-                <i class="fas fa-map-marker-alt"></i>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Email</h3>
+                        <p>novawear@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Horaires</h3>
+                        <p>Lun-Ven: 9h-18h</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -956,27 +562,27 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>NovaWear</h3>
-                <p>Mode élégante et moderne pour la femme contemporaine. Des collections uniques pour chaque occasion.</p>
+                <p>Mode élégante et moderne pour la femme contemporaine.</p>
             </div>
             
             <div class="footer-section">
                 <h3>Liens rapides</h3>
                 <a href="{{ url('/dashboard') }}"><i class="fas fa-home"></i> Accueil</a>
                 <a href="{{ route('shop') }}"><i class="fas fa-store"></i> Boutique</a>
-                <a href="#"><i class="fas fa-star"></i> Collections</a>
+                <a href="{{ route('about') }}"><i class="fas fa-info-circle"></i> À propos</a>
                 <a href="{{ url('/contact') }}"><i class="fas fa-envelope"></i> Contact</a>
             </div>
             
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
-                <p><i class="fas fa-envelope"></i> contact@novawear.com</p>
-                <p><i class="fas fa-map-marker-alt"></i> 123 Avenue de la Mode, Paris</p>
+                <p><i class="fas fa-phone"></i> +216 50 313 282</p>
+                <p><i class="fas fa-envelope"></i> novawear@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Centre Ville, Tunis</p>
             </div>
         </div>
         
         <div class="copyright">
-            <p>&copy; 2024 NovaWear. Tous droits réservés.</p>
+            <p>&copy; 2026 NovaWear. Tous droits réservés.</p>
         </div>
     </footer>
 
@@ -985,124 +591,30 @@
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Récupération des valeurs
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
             
-            // Simulation d'envoi
-            alert(`Merci ${name} ! Votre message a été envoyé. Nous vous répondrons à ${email} sous 24h.`);
-            
-            // Réinitialisation du formulaire
+            alert(`Merci ${name} ! Votre message a été envoyé. Nous vous répondrons sous 24h.`);
             this.reset();
         });
         
-        // Fonction pour les FAQ
-        function toggleFAQ(id) {
-            const answer = document.getElementById('faq' + id);
-            const icon = answer.previousElementSibling.querySelector('i');
-            
-            answer.classList.toggle('active');
-            icon.classList.toggle('fa-chevron-down');
-            icon.classList.toggle('fa-chevron-up');
-        }
-        
-        // Initialiser certaines FAQ comme ouvertes
-        document.addEventListener('DOMContentLoaded', function() {
-            toggleFAQ(1); // Ouvrir la première FAQ
-        });
-
-        // Dark mode functionality
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('i');
-        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        updateThemeIcon();
-
-        themeToggle.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            updateThemeIcon();
-            applyTheme();
-            saveThemePreference();
-        });
-
-        function updateThemeIcon() {
-            themeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
-            themeToggle.setAttribute('aria-label', isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
-        }
-
-        function applyTheme() {
-            if (isDarkMode) {
-                document.documentElement.style.setProperty('--primary', '#FF8FA3');
-                document.documentElement.style.setProperty('--primary-light', '#33262A');
-                document.documentElement.style.setProperty('--secondary', '#B8A9B9');
-                document.documentElement.style.setProperty('--accent', '#6FE0D9');
-                document.documentElement.style.setProperty('--gold', '#FFDF80');
-                document.documentElement.style.setProperty('--dark', '#F5F5F7');
-                document.documentElement.style.setProperty('--light', '#121212');
-                document.documentElement.style.setProperty('--gray-200', '#2D2D2D');
-                document.documentElement.style.setProperty('--gray-600', '#A0A0A0');
-                
-                document.body.style.background = 'linear-gradient(135deg, #1A0F12 0%, #1A1A1A 30%, #0F1A1A 100%)';
-            } else {
-                document.documentElement.style.setProperty('--primary', '#FF6B8B');
-                document.documentElement.style.setProperty('--primary-light', '#FFE4E9');
-                document.documentElement.style.setProperty('--secondary', '#6D5D6B');
-                document.documentElement.style.setProperty('--accent', '#4ECDC4');
-                document.documentElement.style.setProperty('--gold', '#FFD166');
-                document.documentElement.style.setProperty('--dark', '#2A2A2A');
-                document.documentElement.style.setProperty('--light', '#FFFFFF');
-                document.documentElement.style.setProperty('--gray-200', '#F0F0F0');
-                document.documentElement.style.setProperty('--gray-600', '#666666');
-                
-                document.body.style.background = 'linear-gradient(135deg, #FFE4E9 0%, #FFF8F0 30%, #F0F9FF 100%)';
-            }
-        }
-
-        function saveThemePreference() {
-            localStorage.setItem('novaWearDarkMode', isDarkMode);
-        }
-
-        function loadThemePreference() {
-            const savedTheme = localStorage.getItem('novaWearDarkMode');
-            if (savedTheme !== null) {
-                isDarkMode = savedTheme === 'true';
-                applyTheme();
-                updateThemeIcon();
-            }
-        }
-
         // Confirmation avant déconnexion
         document.querySelector('.logout-form')?.addEventListener('submit', function(e) {
-            if (!confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+            if (!confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
                 e.preventDefault();
             }
         });
 
-        // Search icon functionality
-        document.querySelector('.fa-search').addEventListener('click', () => {
-            const searchInput = prompt('Que cherchez-vous?');
-            if (searchInput) {
-                alert(`Recherche pour: ${searchInput}\n\n(Cette fonctionnalité serait implémentée dans une application complète)`);
-            }
-        });
-
-        // Initialize everything
-        document.addEventListener('DOMContentLoaded', function() {
-            loadThemePreference();
+        // Interactive shapes
+        document.querySelectorAll('.shape').forEach(shape => {
+            shape.addEventListener('mouseenter', () => {
+                shape.style.opacity = '0.3';
+                shape.style.filter = 'blur(40px)';
+            });
             
-            // Interactive shapes
-            document.querySelectorAll('.shape').forEach(shape => {
-                shape.addEventListener('mouseenter', () => {
-                    shape.style.opacity = '0.25';
-                    shape.style.filter = 'blur(30px)';
-                });
-                
-                shape.addEventListener('mouseleave', () => {
-                    shape.style.opacity = '0.15';
-                    shape.style.filter = 'blur(40px)';
-                });
+            shape.addEventListener('mouseleave', () => {
+                shape.style.opacity = '0.2';
+                shape.style.filter = 'blur(50px)';
             });
         });
     </script>

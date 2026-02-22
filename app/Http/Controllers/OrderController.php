@@ -25,6 +25,20 @@ class OrderController extends Controller
         // Si vous avez mis le fichier dans resources/views/orders/, changez en 'orders.mes-commandes'
         return view('user.mes-commandes', compact('orders'));
     }
+     public function index()
+    {
+        // Vérifier si l'utilisateur est admin
+        // Vous pouvez ajouter votre propre logique de vérification admin
+        // if (Auth::user()->role !== 'admin') {
+        //     return redirect()->route('dashboard')->with('error', 'Accès non autorisé');
+        // }
+
+        $orders = Order::with('user') // Charger les informations de l'utilisateur
+            ->orderBy('created_at', 'desc')
+            ->get();
+        
+        return view('admin.commandes', compact('orders'));
+    }
 
     /**
      * Traiter une nouvelle commande

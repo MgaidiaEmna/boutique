@@ -393,10 +393,7 @@
                     </div>
                 </div>
                 
-                <p style="color: #666; font-size: 14px; margin-top: 10px;">
-                    <i class="fas fa-info-circle"></i>
-                    Référence : Commande #{{ $latestOrder->id }}
-                </p>
+                
             @endif
             
             <div class="btn-group">

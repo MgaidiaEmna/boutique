@@ -532,14 +532,8 @@
                     <span>Sous-total</span>
                     <span id="subtotal">0.00 dt</span>
                 </div>
-                <div class="summary-row">
-                    <span>Livraison</span>
-                    <span>Gratuite</span>
-                </div>
-                <div class="summary-row">
-                    <span>Taxes</span>
-                    <span>0.00 dt</span>
-                </div>
+                
+                
                 
                 <div class="summary-row total">
                     <span>Total</span>
@@ -551,16 +545,7 @@
                     Passer la commande
                 </button>
                 
-                <div class="cart-footer">
-                    <div>
-                        <i class="fas fa-shield-alt"></i>
-                        <span style="margin-left: 8px;">Paiement sécurisé</span>
-                    </div>
-                    <div>
-                        <i class="fas fa-truck"></i>
-                        <span style="margin-left: 8px;">Livraison offerte</span>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </div>

@@ -49,6 +49,14 @@ Route::middleware('auth')->group(function () {
     
     // Passer une commande (AJAX)
     Route::post('/order/passer', [OrderController::class, 'passerCommande'])->name('order.passer');
+
+    Route::get('/admin/commandes', [OrderController::class, 'index'])->name('admin.commandes');
+
+Route::get('/admin/clients', [UserController::class, 'list'])->name('admin.clients');
+Route::delete('/admin/clients/{id}', [UserController::class, 'destroy'])->name('admin.clients.destroy');
+Route::get('/admin/clients/{id}', [UserController::class, 'show'])->name('admin.clients.show');
+Route::get('/admin/clients/{id}/edit', [UserController::class, 'edit'])->name('admin.clients.edit');
+Route::put('/admin/clients/{id}', [UserController::class, 'update'])->name('admin.clients.update');
 });
 
 require __DIR__.'/auth.php';
