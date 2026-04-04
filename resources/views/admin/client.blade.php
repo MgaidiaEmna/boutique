@@ -468,7 +468,6 @@
                                     <th>Nom du client</th>
                                     <th>Email</th>
                                     <th>Rôle</th>
-                                    <th>Date d'inscription</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -498,7 +497,6 @@
                                             {{ $client->role ?? 'user' }}
                                         </span>
                                     </td>
-                                    <td>{{ \Carbon\Carbon::parse($client->created_at)->format('d/m/Y') }}</td>
                                 </tr>
                                 @empty
                                 <tr>

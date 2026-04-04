@@ -513,14 +513,14 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
+       
         <main class="main-content">
-            <!-- Header -->
+           
             <header class="header">
                 <h1>Gestion des Produits</h1>
             </header>
 
-            <!-- Alert Container -->
+           
             <div class="alert-container">
                 <div id="liveAlert" class="alert alert-dismissible fade d-none" role="alert">
                     <span id="alertMessage"></span>
@@ -631,20 +631,20 @@
                                 </tr>
                             </thead>
                             <tbody id="productsTableBody">
-                                @foreach($products as $index => $p)
-                                <tr id="productRow{{ $p->id }}">
-                                    <td>#{{ $p->id }}</td>
-                                    <td>
-                                        @if($p->image)
-                                            <img src="{{ asset('storage/' . $p->image) }}" 
-                                                 alt="{{ $p->name }}" 
-                                                 class="product-img">
-                                        @else
-                                            <div class="img-placeholder">
-                                                <i class="fas fa-image"></i>
-                                            </div>
-                                        @endif
-                                    </td>
+                                @foreach($products as $p)
+    <tr id="productRow{{ $p->id }}">
+        <td>#{{ $loop->iteration }}</td>
+        <td>
+            @if($p->image)
+                <img src="{{ asset('storage/' . $p->image) }}" 
+                     alt="{{ $p->name }}" 
+                     class="product-img">
+            @else
+                <div class="img-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+            @endif
+        </td>
                                     <td>
                                         <div class="fw-semibold">{{ $p->name }}</div>
                                         @if($p->category)

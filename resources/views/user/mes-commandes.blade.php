@@ -387,10 +387,7 @@
                 <div class="montant-commande">
                     <span class="montant-label">Montant de votre commande</span>
                     <div class="montant-valeur">{{ number_format($latestOrder->montant, 2) }} dt</div>
-                    <div class="commande-date">
-                        <i class="far fa-calendar"></i>
-                        Commande du {{ $latestOrder->created_at->format('d/m/Y à H:i') }}
-                    </div>
+                    
                 </div>
                 
                 

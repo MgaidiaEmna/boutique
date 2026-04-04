@@ -63,33 +63,7 @@ class UserController extends Controller
         }
     }
     
-    // Ajoutez cette méthode pour les détails d'un client
-    public function show($id)
-    {
-        $client = User::with('orders')->findOrFail($id); // Si vous avez une relation orders
-        return view('admin.client-details', compact('client'));
-    }
     
-    // Ajoutez cette méthode pour éditer un client
-    public function edit($id)
-    {
-        $client = User::findOrFail($id);
-        return view('admin.client-edit', compact('client'));
-    }
-    
-    // Ajoutez cette méthode pour mettre à jour un client
-    public function update(Request $request, $id)
-    {
-        $client = User::findOrFail($id);
-        
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $id,
-            'role' => 'sometimes|string'
-        ]);
-        
-        $client->update($request->all());
-        
-        return redirect()->route('admin.client')->with('success', 'Client mis à jour avec succès');
-    }
-}
+      
+}    
+   

@@ -372,8 +372,7 @@
                                     <th>User ID</th>
                                     <th>Client</th>
                                     <th>Montant</th>
-                                    <th>Date création</th>
-                                    <th>Dernière mise à jour</th>
+                                    
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -394,8 +393,7 @@
                                     <td>
                                         <span class="badge-success">{{ number_format($order->montant, 2) }} dt</span>
                                     </td>
-                                    <td>{{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i') }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($order->updated_at)->format('d/m/Y H:i') }}</td>
+                                    
                                     <td>
                                         <button type="button" 
                                                 onclick="deleteFromList({{ $order->id }})" 

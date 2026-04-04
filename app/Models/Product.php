@@ -18,8 +18,7 @@ class Product extends Model
     protected $fillable = [
         'image',
         'name',
-        'description',  // Note: votre HTML a une faute "decriptions"
-        'price',
+        'description',  
         'category_id',
         'quantity',
     ];
@@ -44,7 +43,7 @@ class Product extends Model
         'description' => null,
     ];
 
-    public function category()
+    public function category()// Relation : un produit appartient à une catégorie
     {
         return $this->belongsTo(Category::class);
     }

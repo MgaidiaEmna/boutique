@@ -11,7 +11,7 @@ class Category extends Model
 
     protected $fillable = ['name'];
 
-    public function products()
+    public function products() // Relation : une catégorie a plusieurs produits
     {
         return $this->hasMany(Product::class);
     }
